@@ -101,7 +101,7 @@ test('กล่องผลคำนวณต่อวัน (F04)', () => {
 });
 
 test('ข้อความอื่น ๆ', () => {
-  assert.equal(negativeNetMessage(-200000), 'เดือนนี้รายหักมากกว่ารายรับ 2,000.00 บาท');
+  assert.equal(negativeNetMessage(-200000), 'เดือนนี้รายจ่ายมากกว่ารายรับ 2,000.00 บาท');
   assert.equal(methodBadge({ method: 'daily' }), 'ต่อวัน');
   assert.equal(methodBadge({ method: 'fixed', anchor: 'percent' }), '%');
   assert.equal(methodBadge({ method: 'fixed', anchor: 'amount' }), 'คงที่');
