@@ -1,5 +1,6 @@
 // ui/month.js — หน้า "เดือนนี้" (F03)
-// รูปตาที่ช่องเงินเดือน (app.hidden) ซ่อนเงินเดือน, ยอดสุทธิ และรายรับรวม ยอดของแต่ละรายการแสดงตามปกติ
+// รูปตาที่ช่องเงินเดือน (app.hidden) ซ่อนเงินเดือน, ยอดสุทธิ, รับรวม/จ่ายรวม, % ที่จ่ายไป และยอดบนแท็บ
+// ยอดของแต่ละรายการแสดงตามปกติ
 // กดเพื่อแสดงต้องใส่ PIN ก่อน (app.reveal) กดเพื่อซ่อนไม่ต้องใส่
 
 import { calcMonth, normalizeItem } from '../calc.js';
@@ -135,7 +136,7 @@ export async function renderMonth(root, app, key) {
     const r = calcMonth({ year, month, salarySatang: m.salarySatang, items: m.items });
     const neg = r.isNegative;
     const pct = r.deductPctBp;
-    const barPct = pct == null ? 0 : Math.min(100, pct / 100);
+    const barPct = pct == null || app.hidden ? 0 : Math.min(100, pct / 100);
     const net = app.hidden ? HIDDEN : `${neg ? '−' : ''}฿${formatMoney(Math.abs(r.netSatang), { sign: 'none' })}`;
     mount($('#card', root), html`
       <div class="pig-card ${neg ? 'pig-card--warn' : ''}">
@@ -145,11 +146,11 @@ export async function renderMonth(root, app, key) {
             <p class="pig-card__eyebrow">${neg ? t('month.negLabel') : t('month.netLabel')} · ${monthLabel(year, month)}
               ${m.saved ? '' : html`<span class="chip chip--draft">${t('month.draft')}</span>`}</p>
             <p class="pig-card__net">${net}</p>
-            <p class="pig-card__sub">${t('month.grossDeduct', { gross: money(r.grossSatang), deduct: formatMoney(r.deductSatang) })}</p>
+            <p class="pig-card__sub">${t('month.grossDeduct', { gross: money(r.grossSatang), deduct: money(r.deductSatang) })}</p>
           </div>
         </div>
         <div class="bar" aria-hidden="true"><span class="bar__fill" style="width:${barPct}%"></span></div>
-        <p class="pig-card__pct">${t('month.deductPct', { pct: formatPct(pct) })}</p>
+        <p class="pig-card__pct">${t('month.deductPct', { pct: app.hidden ? HIDDEN : formatPct(pct) })}</p>
         ${neg ? html`<p class="pig-card__warn">${app.hidden ? t('month.negHidden') : negativeNetMessage(r.netSatang)}</p>` : ''}
       </div>`);
     return r;
@@ -173,7 +174,7 @@ export async function renderMonth(root, app, key) {
     const tabBtn = (kind, label, amount, sign) => html`
       <button type="button" role="tab" class="tabs__btn" data-tab="${kind}"
               aria-selected="${tab === kind}" id="tab-${kind}">
-        ${label} ${sign}${formatMoney(amount, { sign: 'none' })}
+        ${label} ${app.hidden ? HIDDEN : sign + formatMoney(amount, { sign: 'none' })}
       </button>`;
     mount($('#tabs', root), html`
       ${tabBtn('income', t('kind.income'), r.incomeSatang, '+')}
