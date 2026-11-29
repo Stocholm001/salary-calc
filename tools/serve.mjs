@@ -43,7 +43,7 @@ createServer(async (req, res) => {
     res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' }).end('404');
   }
 }).listen(PORT, () => {
-  console.log(`กระปุกเงินเดือน (ทดสอบ): http://localhost:${PORT}`);
+  console.log(`Sovrn (ทดสอบ): http://localhost:${PORT}`);
   for (const list of Object.values(networkInterfaces())) {
     for (const a of list ?? []) {
       if (a.family === 'IPv4' && !a.internal) console.log(`  จากมือถือ (Wi-Fi เดียวกัน): http://${a.address}:${PORT}`);

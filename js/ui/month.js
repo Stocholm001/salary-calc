@@ -1,5 +1,6 @@
 // ui/month.js — หน้า "เดือนนี้" (F03)
-// รูปตา (app.hidden) ซ่อนเฉพาะเงินเดือน, ยอดสุทธิ และรายรับรวม ยอดของแต่ละรายการแสดงตามปกติ
+// รูปตาที่ช่องเงินเดือน (app.hidden) ซ่อนเงินเดือน, ยอดสุทธิ และรายรับรวม ยอดของแต่ละรายการแสดงตามปกติ
+// กดเพื่อแสดงต้องใส่ PIN ก่อน (app.reveal) กดเพื่อซ่อนไม่ต้องใส่
 
 import { calcMonth, normalizeItem } from '../calc.js';
 import {
@@ -68,7 +69,6 @@ export async function renderMonth(root, app, key) {
         <span class="hello__avatar" aria-hidden="true">${avatarInner(app.profile)}</span>
         <h1 class="hello__text">${t('prof.hello', { name: greetName(app.profile) })}</h1>
       </a>
-      <button type="button" class="icon-btn" id="eye"></button>
     </header>
 
     <section id="card" aria-live="polite"></section>
@@ -92,8 +92,11 @@ export async function renderMonth(root, app, key) {
 
     <label class="field">
       <span class="field__label">${t('month.salary')}</span>
-      <input class="input input--big" id="salary" type="text" inputmode="decimal" autocomplete="off"
-             aria-describedby="salary-err">
+      <span class="salary-box">
+        <input class="input input--big" id="salary" type="text" inputmode="decimal" autocomplete="off"
+               aria-describedby="salary-err">
+        <button type="button" class="salary-box__eye" id="eye"></button>
+      </span>
       <span class="field__error" id="salary-err" role="alert"></span>
     </label>
 
@@ -224,9 +227,17 @@ export async function renderMonth(root, app, key) {
   refreshAll();
 
   // ---------- เหตุการณ์ ----------
-  $('#eye', root).addEventListener('click', () => {
-    app.setHidden(!app.hidden);
-    refreshAll();
+  $('#eye', root).addEventListener('click', async (e) => {
+    // ปุ่มอยู่ใน <label> ของช่องเงินเดือน: กันไม่ให้คลิกส่งต่อไปโฟกัสช่อง
+    e.preventDefault();
+    const eye = e.currentTarget;
+    if (app.hidden) {
+      eye.disabled = true;
+      try { await app.reveal(); } finally { eye.disabled = false; }
+    } else {
+      app.setHidden(true);
+    }
+    if (root.isConnected) refreshAll();
   });
 
   const go = () => {

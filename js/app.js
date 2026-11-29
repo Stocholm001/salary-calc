@@ -20,6 +20,7 @@ import { renderYear } from './ui/year.js';
 import { renderSettings } from './ui/settings.js';
 import { initPwa } from './pwa.js';
 import { createAppLock } from './ui/lock-screen.js';
+import { askPin } from './ui/pin-prompt.js';
 import { greetName } from './profile.js';
 
 // โค้ดแอปโหลดครบแล้ว (index.html ใช้ตัดสินว่าจะแสดงหน้า "โหลดไม่สำเร็จ" หรือไม่)
@@ -43,8 +44,17 @@ const app = {
   rerender() {
     return route();
   },
+  /** มีระบบ PIN (Firebase) หรือไม่ — โหมดทดสอบ (localStorage) ไม่มี PIN */
+  pinEnabled: false,
   setHidden(v) {
     app.hidden = v;
+  },
+  /** แสดงเงินเดือน: ต้องใส่ PIN ก่อน (ถ้ามีระบบ PIN) คืน true เมื่อแสดงแล้ว */
+  async reveal() {
+    if (!app.hidden) return true;
+    if (app.pinEnabled && !(await askPin({ username: app.profile.username, title: t('month.revealTitle') }))) return false;
+    app.hidden = false;
+    return true;
   },
   async saveSettings(patch) {
     app.settings = { ...app.settings, ...patch };
@@ -155,6 +165,7 @@ async function startApp(store, { uid = null, restored = false } = {}) {
   app.settings = await store.getSettings();
   app.profile = await store.getProfile();
   app.hidden = !!app.settings.hideOnOpen;
+  app.pinEnabled = !!uid;
   loadLastMonth();
   if (uid) {
     const lock = createAppLock({

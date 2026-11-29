@@ -7,7 +7,7 @@ const LANG_KEY = 'salary-calc:lang';
 
 const DICT = {
   th: {
-    'app.name': 'กระปุกเงินเดือน',
+    'app.name': 'Sovrn',
     'nav.label': 'เมนูหลัก',
     'nav.month': 'เดือนนี้',
     'nav.year': 'สรุปทั้งปี',
@@ -42,7 +42,8 @@ const DICT = {
     'month.copyNone': 'ยังไม่มีเดือนก่อนหน้าให้คัดลอก',
     'month.copy': 'คัดลอกรายการจากเดือนก่อน ({name})',
     'month.salary': 'เงินเดือน (บาท)',
-    'month.salaryHidden': 'กดรูปตาเพื่อแสดงเงินเดือนก่อนแก้ไข',
+    'month.salaryHidden': 'กดรูปตาแล้วใส่ PIN เพื่อแสดงเงินเดือนก่อนแก้ไข',
+    'month.revealTitle': 'ใส่ PIN เพื่อดูเงินเดือน',
     'month.tabs': 'ประเภทรายการ',
     'month.emptyIncome': 'ยังไม่มีรายรับเพิ่มในเดือนนี้',
     'month.emptyDeduct': 'ยังไม่มีรายหักในเดือนนี้',
@@ -194,7 +195,7 @@ const DICT = {
     'set.localMode': 'โหมดทดสอบ เก็บข้อมูลในเบราว์เซอร์นี้เท่านั้น',
     'set.loggedIn': 'ล็อกอินอยู่ในเครื่องนี้',
     'set.hideOnOpen': 'ซ่อนเงินเดือนตอนเปิดแอป',
-    'set.hideOnOpenSub': 'เงินเดือนและยอดสุทธิแสดงเป็น •••••• จนกว่าจะกดรูปตา',
+    'set.hideOnOpenSub': 'เงินเดือนและยอดสุทธิแสดงเป็น •••••• จนกว่าจะกดรูปตาและใส่ PIN',
     'set.weekMonday': 'เริ่มสัปดาห์ด้วยวันจันทร์',
     'set.theme': 'ธีมสี',
     'theme.title': 'เลือกธีมสี',
@@ -286,7 +287,7 @@ const DICT = {
   },
 
   en: {
-    'app.name': 'Salary Piggy Bank',
+    'app.name': 'Sovrn',
     'nav.label': 'Main menu',
     'nav.month': 'This month',
     'nav.year': 'Year summary',
@@ -321,7 +322,8 @@ const DICT = {
     'month.copyNone': 'No earlier month to copy from',
     'month.copy': 'Copy items from previous month ({name})',
     'month.salary': 'Salary (THB)',
-    'month.salaryHidden': 'Tap the eye icon to show your salary before editing',
+    'month.salaryHidden': 'Tap the eye and enter your PIN to show your salary before editing',
+    'month.revealTitle': 'Enter your PIN to see your salary',
     'month.tabs': 'Item type',
     'month.emptyIncome': 'No extra income this month',
     'month.emptyDeduct': 'No deductions this month',
@@ -473,7 +475,7 @@ const DICT = {
     'set.localMode': 'Test mode: data stays in this browser only',
     'set.loggedIn': 'Signed in on this device',
     'set.hideOnOpen': 'Hide salary when the app opens',
-    'set.hideOnOpenSub': 'Salary and net shown as •••••• until you tap the eye',
+    'set.hideOnOpenSub': 'Salary and net shown as •••••• until you tap the eye and enter your PIN',
     'set.weekMonday': 'Week starts on Monday',
     'set.theme': 'Color theme',
     'theme.title': 'Choose a color theme',

@@ -124,6 +124,16 @@ ul { list-style: none; margin: 0; padding: 0; }
 .input:focus, .select:focus { border-color: var(--accent); outline: none; }
 .input[aria-invalid="true"] { border-color: var(--warn-ink); }
 .input--big { font-size: 1.6rem; font-weight: 600; min-height: 64px; }
+/* ช่องเงินเดือน + ปุ่มตาด้านขวาในช่อง */
+.salary-box { position: relative; display: block; }
+.salary-box .input { padding-right: 64px; }
+.salary-box__eye {
+  position: absolute; top: 50%; right: 8px; transform: translateY(-50%);
+  width: 48px; height: 48px; border: 0; border-radius: 999px;
+  background: transparent; color: var(--muted);
+  display: grid; place-items: center;
+}
+.salary-box__eye:disabled { opacity: .5; }
 .input[readonly] { color: var(--muted); }
 .input.is-anchor { border-color: var(--accent); }
 .input::placeholder { color: var(--muted); opacity: .75; }

@@ -45,6 +45,7 @@ const SHELL = [
   './js/ui/login.js',
   './js/ui/month.js',
   './js/ui/pinpad.js',
+  './js/ui/pin-prompt.js',
   './js/ui/settings.js',
   './js/ui/theme-picker.js',
   './js/ui/year.js',
